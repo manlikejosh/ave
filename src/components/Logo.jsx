@@ -26,7 +26,7 @@ export default function Logo({ tone = 'dark', withWordmark = false }) {
   const color = tone === 'light' ? 'text-cream' : 'text-navy'
 
   return (
-    <a href="#top" className={`inline-flex items-center gap-2.5 ${color}`} aria-label={`${brand.name} ${brand.subtitle} home`}>
+    <a href="/" className={`inline-flex items-center gap-2.5 ${color}`} aria-label={`${brand.name} ${brand.subtitle} home`}>
       <OooMark className="h-4 w-auto" />
       {withWordmark && (
         <span className="font-sans font-semibold text-lg tracking-tight">{brand.subtitle}</span>

@@ -1,29 +1,28 @@
 import Navbar from './components/Navbar.jsx'
-import Hero from './components/Hero.jsx'
-import About from './components/About.jsx'
-import Services from './components/Services.jsx'
-import Campaign from './components/Campaign.jsx'
-import Consultation from './components/Consultation.jsx'
-import ContactForm from './components/ContactForm.jsx'
 import Footer from './components/Footer.jsx'
+import Home from './pages/Home.jsx'
+import Portfolio from './pages/Portfolio.jsx'
 
 /**
- * The ooo landing page. Each section is its own component (see src/components),
- * and all copy lives in src/data/siteContent.js. Reorder or remove a section by
- * editing the list below.
+ * The ooo site. A tiny path-based router keeps things simple: it reads the URL
+ * and shows the matching page. Navbar and Footer are shared across every page.
+ *
+ * Routes:
+ *   /        → Home (all the marketing sections)
+ *   /work    → Portfolio
+ *
+ * (Deep links like /work work in production because vercel.json rewrites any
+ * unknown path back to index.html so this router can handle it.)
  */
 export default function App() {
+  const path = window.location.pathname.replace(/\/+$/, '') || '/'
+
+  const page = path === '/work' ? <Portfolio /> : <Home />
+
   return (
     <>
       <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Services />
-        <Campaign />
-        <Consultation />
-        <ContactForm />
-      </main>
+      <main>{page}</main>
       <Footer />
     </>
   )
