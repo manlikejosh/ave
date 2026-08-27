@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import Logo from './Logo.jsx'
-import { navItems, hero } from '../data/siteContent.js'
+import { navItems } from '../data/siteContent.js'
 
 /**
  * Fixed top navigation. Collapses to a menu button on small screens.
@@ -24,7 +24,7 @@ export default function Navbar() {
           ))}
           <li>
             <a
-              href={hero.ctaHref}
+              href="/#contact"
               className="rounded-full bg-navy px-5 py-2 text-cream hover:bg-navy/90 transition-colors"
             >
               Let’s Talk Business
